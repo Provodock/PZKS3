@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лабораторна робота №3 — Комутативний закон (ПЗКС)</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+    <h1>Лабораторна робота №3</h1>
+    <div class="subtitle">Оптимізація арифметичних виразів за комутативним законом (a + b = b + a)</div>
+
+    <div class="card">
+        <label for="exprInput"><strong>Вхідний арифметичний вираз:</strong></label>
+        <textarea id="exprInput">a - b*c + k</textarea>
+        <div class="controls">
+            <button class="btn-primary" onclick="run()">Оптимізувати</button>
+            <button class="btn-clear" onclick="document.getElementById('exprInput').value=''">Очистити</button>
+        </div>
+        <div class="controls" style="margin-top: 14px;">
+            <span style="align-self:center; font-size:13px; color:#64748b; font-weight:600;">Контрольні тести:</span>
+            <button class="btn-test" onclick="setTest(0)">К1</button>
+            <button class="btn-test" onclick="setTest(1)">К2</button>
+            <button class="btn-test" onclick="setTest(2)">К3</button>
+            <button class="btn-test" onclick="setTest(3)">К4</button>
+            <button class="btn-test" onclick="setTest(4)">К5</button>
+            <button class="btn-test" onclick="setTest(5)">Приклад (a+b*c+d)</button>
+        </div>
+    </div>
+
+    <div id="errorContainer"></div>
+
+    <div id="resultSection" style="display:none;">
+        <div class="card">
+            <div class="metrics">
+                <div class="metric-box">
+                    <h3>До оптимізації</h3>
+                    <div class="metric-val" id="beforeStats"></div>
+                </div>
+                <div class="metric-box">
+                    <h3>Після комутативного закону</h3>
+                    <div class="metric-val badge-good" id="afterStats"></div>
+                </div>
+                <div class="metric-box">
+                    <h3>Зменшення висоти дерева</h3>
+                    <div class="metric-val badge-good" id="gainStats"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: 16px;">
+                <strong>Перегрупований (комутативний) вираз:</strong>
+                <div class="expr-out" id="flatExprOut"></div>
+            </div>
+            <div style="margin-top: 12px;">
+                <strong>Збалансована паралельна форма (зі скобками):</strong>
+                <div class="expr-out" id="treeExprOut"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" id="tabAfterBtn" onclick="switchTab('after')">Граф ПІСЛЯ оптимізації (SVG)</button>
+                <button class="tab-btn" id="tabBeforeBtn" onclick="switchTab('before')">Граф ДО оптимізації (SVG)</button>
+                <button class="tab-btn" id="tabTiersBtn" onclick="switchTab('tiers')">Яруси (Текст)</button>
+            </div>
+
+            <div id="viewAfter" class="svg-wrap"></div>
+            <div id="viewBefore" class="svg-wrap" style="display:none;"></div>
+            <div id="viewTiers" style="display:none;">
+                <div class="tiers-grid">
+                    <div>
+                        <strong>Яруси ДО оптимізації:</strong>
+                        <pre id="tiersBefore"></pre>
+                    </div>
+                    <div>
+                        <strong>Яруси ПІСЛЯ оптимізації:</strong>
+                        <pre id="tiersAfter"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
